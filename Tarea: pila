@@ -1,0 +1,50 @@
+# Definición de la pila
+CAPACIDAD = 8
+stack = [None for _ in range(CAPACIDAD)]
+top = 0
+
+# Mostrar estado de la pila
+def mostrar():
+    print("Pila:", stack)
+    print("TOPE =", top)
+    print("-------------------")
+
+# Función para agregar elemento
+def push(valor):
+    global top
+    if top >= CAPACIDAD:
+        print("Error: Desbordamiento (la pila está llena)")
+        return
+    
+    stack[top] = valor
+    top = top + 1
+    mostrar()
+
+# Función para quitar elemento
+def pop(nombre):
+    global top
+    if top <= 0:
+        print("Error: Subdesbordamiento (la pila está vacía)")
+        return
+    
+    top = top - 1
+    dato = stack[top]
+    stack[top] = None
+    print(f"{nombre} = {dato}")
+    mostrar()
+
+print("Estado inicial")
+mostrar()
+
+# Operaciones del problema
+push("X")
+push("Y")
+pop("Z")
+pop("T")
+pop("U")
+push("V")
+push("W")
+pop("P")
+push("R")
+
+print("Elementos finales en la pila:", top) 
